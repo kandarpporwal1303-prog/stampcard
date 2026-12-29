@@ -2,7 +2,7 @@ services:
   - type: web
     name: stampcard
     runtime: docker
-    plan: starter
+    plan: 0.5c-512mb
     healthCheckPath: /health
     disk:
       name: data
