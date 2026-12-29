@@ -1,14 +1,19 @@
 {
   "name": "stampcard",
   "version": "1.0.0",
-  "private": true,
   "description": "Digital stamp cards you can sell to local shops",
-  "scripts": { "start": "node server.js", "test": "node --test" },
-  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
   "dependencies": {
     "jsqr": "^1.4.0",
     "passkit-generator": "^3.7.2",
     "qrcode": "^1.5.4",
     "sharp": "^0.35.6"
-  }
+  },
+  "license": "MIT"
 }
