@@ -1,20 +1,49 @@
-# Stamp cards for local shops
+# Stampcard
 
-Customers scan a sign, type their first name and get a stamp card on their phone. Staff scan the card to add a stamp. You run every shop from one admin page.
+**A free digital version of the "buy 10 coffees, get 1 free" paper card, for coffee shops and other local businesses.**
 
-**[Try the live demo](https://kandarpporwal1303-prog.github.io/stampcard/)** (nothing is saved)
+### [Try the live demo](https://kandarpporwal1303-prog.github.io/stampcard/)
+Type in a shop name, pick colors and tap **Add a stamp**. The demo doesn't save anything.
 
 ![Joining, the customer's card, and the staff screen](docs/images/phones.png)
 
-## What it does
-- **No app to download.** The card opens in the phone's browser on iPhone and Android.
-- **Live updates.** A new stamp shows on the customer's phone within a few seconds.
-- **Many shops, one admin page.** Each shop has its own colors, stamp picture, reward and staff PIN.
-- **Undo, pause and stats** are built in, plus a counter sign to print.
-- **Apple Wallet** support is included but has not been tested with a real Apple account yet.
+## What's the point?
+Paper punch cards get lost or left at home, and the shop can't tell whether they bring people back. Stampcard puts the card on the customer's phone and shows the shop how many customers return. Customers don't download an app or make an account.
+
+It works for any place people visit often: coffee shops, barbers, pizza places, bakeries, nail salons.
+
+## How it works
+1. **The customer scans a sign** on the counter and types their first name. Their card opens right away.
+2. **Staff scan the customer's code** when they pay, and tap **Add stamp**.
+3. **The stamp shows up on the customer's phone** within a few seconds. When the card is full, they get their reward.
+
+## What can I do with it?
+- **You own a shop:** run it for your own customers.
+- **You want to earn money:** set it up for shops near you and charge them a monthly fee. One copy of the app can run many shops, each with its own name, colors, reward and staff PIN.
+- **You write code:** copy it, change it and build on it.
+
+## Where do I start?
+| I want to... | Go to |
+|---|---|
+| See what it looks like | [Live demo](https://kandarpporwal1303-prog.github.io/stampcard/) |
+| Run it on my own computer | [Try it on your computer](#try-it-on-your-computer) |
+| Use it with real customers | [Put it online with Render](#put-it-online-with-render) |
+
+The code is free. Running it for real customers needs paid hosting, about $7.25 a month on Render when this was written (December 2026).
+
+## What you get
+- An admin page to add shops, change their look, see stats and pause a shop
+- A counter sign with a QR code, ready to print
+- A staff scanner with a PIN login and an undo button
+- Cards that open in the browser on iPhone and Android
+- Apple Wallet support, which has **not been tested with a real Apple account yet**
+
+<details><summary>See the admin page and counter sign</summary>
 
 ![Admin page](docs/images/admin.png)
 ![Counter sign](docs/images/sign.png)
+
+</details>
 
 ## Pages
 
