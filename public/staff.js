@@ -9,17 +9,22 @@
   const say = t => { $('msg').textContent = t; };
   const run = async f => { if (busy) return; busy = true; try { await f(); } catch (e) { say(e.message || 'No connection. Try again.'); } finally { busy = false; } };
   function show(j) {
+    say(j.note || '');
     card = j; $('scan').hidden = true; $('found').hidden = false; $('found').innerHTML = '';
     const box = document.createElement('section'); box.className = 'card'; box.style.background = j.color; box.style.color = j.ink; box.innerHTML = j.html;
-    const h = document.createElement('h2'); h.textContent = j.name; $('found').append(h, box);
+    const h = document.createElement('h2'); h.textContent = j.name; $('found').append(h);
+    if (j.ticket) {
+      const t = document.createElement('section'); t.className = 'give';
+      const a = document.createElement('b'), b = document.createElement('span'); a.textContent = 'Give them ' + j.ticket.reward; b.textContent = 'Only for items worth ' + j.ticket.max + ' or less';
+      t.append(a, b); $('found').append(t);
+    } else $('found').append(box);
     const btn = (t, cls, f) => { const b = document.createElement('button'); b.textContent = t; b.className = cls; b.onclick = () => run(f); $('found').append(b); };
-    const act = (kind, text) => async () => { show(await post('/act', { id: card.id, kind })); say(text); navigator.vibrate?.(60); };
-    btn('Add stamp', 'big', act('stamp', 'Stamp added'));
-    if (j.rewards) btn('Use reward: ' + j.reward, '', act('redeem', 'Reward used'));
-    if (j.canUndo) btn('Undo last', 'quiet', act('undo', 'Undone'));
-    btn('Next customer', 'quiet', async () => { $('found').hidden = true; $('scan').hidden = false; card = null; say(''); $('code').value = ''; });
+    const act = kind => async () => show(await post('/act', { id: card.id, kind }));
+    btn('Next customer', 'big', async () => { $('found').hidden = true; $('scan').hidden = false; card = null; say(''); $('code').value = ''; });
+    if (!j.ticket) btn('Add another stamp', 'quiet', act('stamp'));
+    if (j.canUndo) btn('Undo', 'quiet', act('undo'));
   }
-  const find = code => run(async () => { say(''); show(await post('/find', { code })); });
+  const find = code => run(async () => { say(''); show(await post('/scan', { code })); navigator.vibrate?.(60); });
   $('manual').onsubmit = e => { e.preventDefault(); if ($('code').value.trim()) find($('code').value.trim()); };
   $('start').onclick = async () => {
     try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); video.srcObject = stream; await video.play(); $('start').hidden = true; tick(); }

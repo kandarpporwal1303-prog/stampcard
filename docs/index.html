@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stamp card demo</title>
-<meta name="claude:search" content="Interactive demo of a digital coffee shop loyalty card, also called a stamp or punch card. A phone shows the card while you type a shop name, choose a reward, icon and colors, and tap to add stamps until a reward is earned. Bold full-page color that follows the chosen brand.">
+<meta name="claude:search" content="Interactive demo of a digital coffee shop loyalty card, also called a stamp or punch card. A phone shows the card while you type a shop name, choose a reward, icon and colors, and tap to add stamps until a one-time reward ticket is earned. Bold full-page color that follows the chosen brand.">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box;min-width:0}body{margin:0;color-scheme:light;background:var(--a);color:var(--ai);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-wrap:anywhere}
 main{max-width:1080px;margin:auto;padding:clamp(24px,5vw,60px) 20px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}p{margin:0 0 20px;max-width:60ch}
 .ph{background:#17120e;border-radius:46px;padding:12px;box-shadow:0 18px 0 #0003}.sc{background:#fff;color:#17120e;border-radius:35px;padding:14px 14px 20px}.is{width:90px;height:24px;border-radius:12px;background:#17120e;margin:0 auto 16px}
 .card{border-radius:22px;padding:18px}.card header{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:18px;line-height:1.2}.card header span{display:flex;gap:8px;align-items:center}.card header svg{flex:none}.n{flex:none;font-size:23px;font-weight:800}
-.grid{display:block;width:100%;max-height:170px;margin:14px 0}.card p{margin:0;min-height:3em}.qr{width:150px;margin:14px auto 4px;padding:10px;background:#fff;border-radius:12px}.qr svg{display:block}
+.grid{display:block;width:100%;max-height:170px;margin:14px 0}.card p{margin:0;min-height:3em}.tk{display:grid;gap:2px;margin-top:14px;padding:16px;border-radius:16px;text-align:center;background:var(--a);color:var(--ai)}.tk[hidden]{display:none}.tk b{font-size:20px;line-height:1.2}.qr{width:150px;margin:14px auto 4px;padding:10px;background:#fff;border-radius:12px}.qr svg{display:block}
 #st{display:block;width:100%;min-height:64px;font-size:21px;margin-top:14px;background:#17120e;color:#fff}.row{display:flex;gap:10px;margin-top:10px}.row button{flex:1;background:#fff;color:#17120e;border:2px solid #17120e}
 button{font:inherit;font-weight:600;min-height:48px;border:0;border-radius:14px;cursor:pointer;padding:0 14px}button:disabled{opacity:.35;cursor:default}:focus-visible{outline:3px solid #2f6bff;outline-offset:3px;box-shadow:0 0 0 3px #fff}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;background:#fff;color:#17120e;padding:22px;border-radius:24px}label,fieldset{display:grid;gap:6px;font-weight:600;font-size:15px}
@@ -14,10 +14,10 @@ input,select{font:inherit;font-size:16px;height:48px;padding:0 12px;border:2px s
 ol{display:grid;gap:10px;padding-left:22px;margin:26px 0 0}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.ph{max-width:360px;width:100%;margin:auto}}</style></head><body><main>
 <section class="ph" aria-label="Customer's phone"><div class="sc"><div class="is"></div><div class="card" id="card"><div id="live" aria-live="polite"></div><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h25v25H0z"/><path stroke="#000000" d="M0 0.5h7m1 0h1m2 0h1m1 0h3m2 0h7M0 1.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m6 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m7 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m1 0h2m1 0h2m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h3m2 0h2M0 8.5h1m1 0h2m1 0h3m1 0h2m2 0h1m1 0h2m1 0h1m2 0h1m1 0h2M0 9.5h1m2 0h2m4 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1M0 10.5h2m4 0h2m1 0h2m2 0h1m3 0h1m1 0h3M0 11.5h3m1 0h1m2 0h1m1 0h4m7 0h4M0 12.5h1m3 0h3m1 0h1m2 0h2m1 0h2m2 0h1m1 0h5M1 13.5h1m5 0h1m1 0h4m1 0h11M1 14.5h6m3 0h2m1 0h1m2 0h1m4 0h1m1 0h1M0 15.5h1m1 0h1m1 0h1m2 0h2m1 0h2m2 0h1m3 0h1m2 0h1m2 0h1M2 16.5h2m2 0h2m4 0h1m1 0h1m1 0h5m1 0h1M8 17.5h1m1 0h1m3 0h3m3 0h1m1 0h1M0 18.5h7m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2M0 19.5h1m5 0h1m1 0h4m1 0h4m3 0h2m2 0h1M0 20.5h1m1 0h3m1 0h1m3 0h1m2 0h2m1 0h6m1 0h2M0 21.5h1m1 0h3m1 0h1m1 0h3m6 0h2m1 0h2m2 0h1M0 22.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h7M0 23.5h1m5 0h1m2 0h1m1 0h4m4 0h1m1 0h2M0 24.5h7m1 0h2m1 0h1m5 0h1m1 0h1m2 0h3"/></svg>
-</div></div><button id="st">Add a stamp</button><div class="row"><button id="use">Use reward</button><button id="un">Undo</button></div></div></section>
-<section><h1>Your stamp card, on every customer's phone</h1><p>Type in your shop and tap Add a stamp. This is a demo, so nothing is saved.</p>
-<form id="f"><label>Shop name<input id="name" maxlength="28" autocomplete="off"></label><label>Reward<input id="reward" maxlength="40" autocomplete="off"></label><label>Stamps needed<input id="goal" type="number" min="3" max="12"></label><label>Stamp picture<select id="icon"><option>cup<option>donut<option>pizza<option>scissors<option>star<option>heart</select></label><label>Card color<input id="color" type="color"></label><label>Stamp color<input id="accent" type="color"></label></form>
-<ol><li>Customers scan a sign on your counter and type their first name.</li><li>Staff scan the customer's code when they pay.</li><li>The stamp appears on the customer's phone. The last one unlocks the reward.</li></ol></section></main>
+</div></div><div class="tk" id="tk" hidden></div><button id="st">Scan card: add a stamp</button><div class="row"><button id="use">Scan ticket</button><button id="un">Undo</button></div></div></section>
+<section><h1>Your stamp card, on every customer's phone</h1><p>Type in your shop and tap the button to add stamps. Fill the card to get a ticket. This is a demo, so nothing is saved.</p>
+<form id="f"><label>Shop name<input id="name" maxlength="28" autocomplete="off"></label><label>Reward<input id="reward" maxlength="40" autocomplete="off"></label><label>Most a reward can be worth ($)<input id="max" type="number" min="1" max="500" step="0.01"></label><label>Stamps needed<input id="goal" type="number" min="3" max="12"></label><label>Stamp picture<select id="icon"><option>cup<option>donut<option>pizza<option>scissors<option>star<option>heart</select></label><label>Card color<input id="color" type="color"></label><label>Stamp color<input id="accent" type="color"></label></form>
+<ol><li>Customers scan a sign on your counter and type their first name.</li><li>Staff scan the customer's own code when they pay. That adds the stamp.</li><li>A full card turns into a ticket with its own code. Staff scan it once, and it can't be used again.</li></ol></section></main>
 <script>{
 // Stamp icons and the stamp grid, shared by the web card and the Apple Wallet pass.
 const ICONS = {
@@ -53,17 +53,18 @@ function stampGrid(shop, stamps) {
   return `<svg class="grid" viewBox="0 0 ${cols * 60} ${rows * 60}" role="img" aria-label="${stamps} of ${shop.goal} stamps">${stampsInner(shop, stamps, 60)}</svg>`;
 }
 
-const $=i=>document.getElementById(i),K=['name','reward','goal','icon','color','accent'];
+const $=i=>document.getElementById(i),K=['name','reward','max','goal','icon','color','accent'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let S={name:'Maple Street Coffee',reward:'a free coffee',goal:10,icon:'cup',color:'#fff1d6',accent:'#d9381e',stamps:6,rewards:0},past=[];
+let S={name:'Maple Street Coffee',reward:'a free coffee',max:4,goal:10,icon:'cup',color:'#fff1d6',accent:'#d9381e',stamps:6,rewards:0},past=[];
 function draw(){const b=document.body.style;b.setProperty('--a',S.accent);b.setProperty('--ai',inkOn(S.accent));$('card').style.background=S.color;$('card').style.color=inkOn(S.color);
-$('live').innerHTML='<header><span>'+icon(S.icon,S.accent,28)+esc(S.name||'Your shop')+'</span><span class="n">'+S.stamps+'/'+S.goal+'</span></header>'+stampGrid(S,S.stamps)+'<p>'+(S.rewards?'<b>'+S.rewards+' ready:</b> ':(S.goal-S.stamps)+' more for: ')+esc(S.reward||'a reward')+'</p>';
+$('live').innerHTML='<header><span>'+icon(S.icon,S.accent,28)+esc(S.name||'Your shop')+'</span><span class="n">'+S.stamps+'/'+S.goal+'</span></header>'+stampGrid(S,S.stamps)+'<p>'+(S.goal-S.stamps)+' more for: '+esc(S.reward||'a reward')+'</p>';
+$('tk').hidden=!S.rewards;$('tk').innerHTML='<b>Ticket: '+esc(S.reward||'a reward')+'</b><span>Worth up to $'+(Number.isInteger(S.max)?S.max:S.max.toFixed(2))+', one use'+(S.rewards>1?' ('+S.rewards+' tickets)':'')+'</span>';
 $('use').disabled=!S.rewards;$('un').disabled=!past.length}
 const act=f=>()=>{past.push([S.stamps,S.rewards]);f();draw()};
 $('st').onclick=act(()=>{if(++S.stamps>=S.goal){S.stamps=0;S.rewards++}});$('use').onclick=act(()=>{S.rewards--});$('un').onclick=()=>{[S.stamps,S.rewards]=past.pop();draw()};
 $('f').onsubmit=e=>e.preventDefault();
-$('f').oninput=e=>{const k=e.target.id;let v=e.target.value;if(k==='goal'){v=+v;if(!Number.isInteger(v)||v<3||v>12)return;S.stamps=Math.min(S.stamps,v-1);past=[]}S[k]=v;draw()};
-$('goal').onblur=()=>{$('goal').value=S.goal};
+$('f').oninput=e=>{const k=e.target.id;let v=e.target.value;if(k==='goal'){v=+v;if(!Number.isInteger(v)||v<3||v>12)return;S.stamps=Math.min(S.stamps,v-1);past=[]}if(k==='max'){v=+v;if(!(v>=1&&v<=500))return}S[k]=v;draw()};
+$('goal').onblur=()=>{$('goal').value=S.goal};$('max').onblur=()=>{$('max').value=S.max};
 const start=d=>{if(d&&d.S)({S,past}=d);K.forEach(k=>{$(k).value=S[k]});draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,past}));if(hot?.ready)hot.ready(start);else start();
 }</script></body></html>

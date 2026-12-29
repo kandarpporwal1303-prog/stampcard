@@ -3,9 +3,9 @@
 **A free digital version of the "buy 10 coffees, get 1 free" paper card, for coffee shops and other local businesses.**
 
 ### [Try the live demo](https://kandarpporwal1303-prog.github.io/stampcard/)
-Type in a shop name, pick colors and tap **Add a stamp**. The demo doesn't save anything.
+Type in a shop name, pick colors and tap the button to add stamps. The demo doesn't save anything.
 
-![Joining, the customer's card, and the staff screen](docs/images/phones.png)
+![Signing up, the customer's card, a reward ticket, and the staff screen](docs/images/phones.png)
 
 ## What's the point?
 Paper punch cards get lost or left at home, and the shop can't tell whether they bring people back. Stampcard puts the card on the customer's phone and shows the shop how many customers return. Customers don't download an app or make an account.
@@ -13,9 +13,17 @@ Paper punch cards get lost or left at home, and the shop can't tell whether they
 It works for any place people visit often: coffee shops, barbers, pizza places, bakeries, nail salons.
 
 ## How it works
-1. **The customer scans a sign** on the counter and types their first name. Their card opens right away.
-2. **Staff scan the customer's code** when they pay, and tap **Add stamp**.
-3. **The stamp shows up on the customer's phone** within a few seconds. When the card is full, they get their reward.
+1. **The customer signs up by themselves.** They scan a sign on the counter and type their first name. Their card opens right away with a QR code only they have.
+2. **Staff scan that code** when the customer pays. The scan adds one stamp, and it shows up on the customer's phone within a few seconds.
+3. **The 10th stamp makes a ticket** with its own QR code. Staff scan the ticket, give the free coffee, and the ticket is used up.
+
+## How it stops cheating
+- Only staff who logged in with the shop's PIN can add stamps or use tickets.
+- Every ticket works once. Screenshots and copies stop working after the first scan.
+- Every ticket has a dollar limit (**$4** unless you change it), shown to the customer and to staff.
+- Scanning the same card again within a minute doesn't add a stamp by accident. Staff can still add one on purpose for a second drink.
+
+The app can't see what the customer ordered, so staff need to check the price against the limit.
 
 ## What can I do with it?
 - **You own a shop:** run it for your own customers.
@@ -34,9 +42,9 @@ The code is free. Running it for real customers needs paid hosting, about $7.25 
 ## What you get
 - An admin page to add shops, change their look, see stats and pause a shop
 - A counter sign with a QR code, ready to print
-- A staff scanner with a PIN login and an undo button
+- A staff scanner with a PIN login, stamps on scan, one-time tickets and an undo button
 - Cards that open in the browser on iPhone and Android
-- Apple Wallet support, which has **not been tested with a real Apple account yet**
+- Apple Wallet support for cards and tickets, which has **not been tested with a real Apple account yet**
 
 <details><summary>See the admin page and counter sign</summary>
 
@@ -51,7 +59,8 @@ The code is free. Running it for real customers needs paid hosting, about $7.25 
 |---|---|
 | `/admin` | You: add shops, change colors, see stats, print the counter sign, pause a shop |
 | `/s/shop-name` | Customers: get a card |
-| `/staff/shop-name` | Staff: PIN login, scan, stamp, use rewards, undo |
+| `/staff/shop-name` | Staff: PIN login, scan cards and tickets, undo |
+| `/t/...` | Customers: a reward ticket |
 
 ## Try it on your computer
 1. Install Node.js 22.13 or newer from nodejs.org.
@@ -88,7 +97,7 @@ Without this, customers use the web card, which works on iPhone and Android. Wal
    openssl x509 -inform der -in AppleWWDRCAG4.cer -out certs/wwdr.pem
    ```
 4. Set `APPLE_PASS_TYPE_ID` and `APPLE_TEAM_ID`. On a host, upload the three files as secret files, or put them in `/data`, and point `APPLE_CERT`, `APPLE_KEY` and `APPLE_WWDR` at them. Never put them in GitHub.
-5. Add a card to a real iPhone, stamp it, and check that the Wallet card updates **before selling this feature**. The certificate expires after about a year, so set a reminder.
+5. Add a card and a ticket to a real iPhone, scan them, and check that both update in Wallet **before selling this feature**. The certificate expires after about a year, so set a reminder.
 
 ## Not included
 - Google Wallet passes (Android customers use the web card).
