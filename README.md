@@ -2,6 +2,8 @@
 
 Customers scan a sign, type their first name and get a stamp card on their phone. Staff scan the card to add a stamp. You run every shop from one admin page.
 
+**[Try the live demo](https://kandarpporwal1303-prog.github.io/stampcard/)** (nothing is saved)
+
 ![Joining, the customer's card, and the staff screen](docs/images/phones.png)
 
 ## What it does
